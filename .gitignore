@@ -1,0 +1,23 @@
+# 运行产物 / 日志 / 本地状态
+*.log
+!requirements.txt
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# 厂商软件与驱动（禁止入库）
+bin/
+drv64/
+*.exe
+*.sys
+*.inf
+*.cat
+*.dll
+
+# 编辑器
+.vscode/
+.idea/
+.DS_Store
