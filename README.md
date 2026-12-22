@@ -57,7 +57,7 @@ WinUSB 驱动 (Zadig 安装) → 编程器硬件
 | Python | 3.9+（建议 3.13），需能 `pip install` |
 | 依赖 | `frida`、`pyusb`、`libusb-package` |
 | 驱动工具 | [Zadig](https://zadig.akeo.ie/)（把设备绑成 WinUSB） |
-| 厂商软件 | **需自行准备** XELTEK 官方 SP5000 安装包（见第 8 节，本仓库不包含） |
+| 厂商软件 | **需自行准备** XELTEK 官方 SP5000 安装包 —— **下载地址见第 8 节**（本仓库不包含） |
 
 安装依赖：
 
@@ -75,7 +75,7 @@ pip install frida pyusb libusb-package
 
 ```
 C:\SP5000\
-├─ bin\SP5000.EXE          ← 厂商软件（自行安装）
+├─ bin\SP5000.EXE          ← 厂商软件（第 8 节自行下载安装）
 └─ tools\shim\
    ├─ shim.js              ← src/shim.js
    ├─ run_sp5000.py        ← src/run_sp5000.py
@@ -158,26 +158,54 @@ NOTICE.md               版权与免责声明
 
 ---
 
-## 8. 关于厂商软件（重要）
+## 8. 官方软件从哪里下载（官方渠道）
+
+本仓库**不托管、不镜像、不转存**任何 XELTEK 二进制。下列地址全部指向 **XELTEK 自己的服务器**，
+本项目只做指路。
+
+| 用途 | 链接 |
+|---|---|
+| **Legacy 下载中心（推荐入口，按型号查）** | https://www.xeltek.com/superpro-software-download-center-en-en/legacy-programer-download-centerm/ |
+| **SuperPro 5000 软件包直链**（页面标注 09/22/14，OS: XP/Vista/7/8/10 32/64bit） | http://www.xeltek.com/software/sp5000/sp5Ksw/nsp5kw.zip |
+| 同型号旧版 exe（2013-10-16） | http://www.xeltek.com/software/nsp5kw.exe |
+| SuperPro 5000 用户手册 PDF（03/24/08） | http://www.xeltek.com/software/sp5000/sp5000manual.pdf |
+| SuperPro 5000 器件支持列表 | http://www.xeltek.com/Files/device_lists/sp5000.pdf |
+| 新版 Download Center（需注册账号） | https://www.xeltek.com/superpro-software-download-center-en-en/ |
+| 软件目录索引（用于比对文件名/日期） | http://www.xeltek.com/software/ |
+
+> 上述链接于 2026-12-22 实测均返回 HTTP 200（`nsp5kw.zip` 为 `application/zip`，
+> `sp5000manual.pdf` 为 `application/pdf`）。厂商会调整目录结构，失效时请回到第一行的 Legacy 页面，
+> 找 `SuperPro 5000` 那一行的 **Software** 按钮。
+
+**厂商自己的说明（如实转述）：** 新版 Download Center 页面写明「SuperPro 软件免费，但仅对在 XELTEK 或
+其授权代理处购买并注册的编程器开放，未授权设备会被拒绝，需使用注册账号下载」。请自行判断你的设备
+是否属于授权范围；本项目无法也不应影响厂商的授权策略。
+
+**拿到包后先对一下版本**：安装后 `bin\SP5000.EXE` 属性里的版本应为 `V1.0`、日期 `D/C 08/12/2014`
+（与本项目验证环境一致）。若是别的年份，协议差异需自行重新抓包验证。
+
+---
+
+## 9. 版权与再分发边界
 
 本仓库**不包含**也不分发 XELTEK 的任何二进制内容：`SP5000.EXE`、`Xeusb5.sys`、驱动 INF、
-算法文件、器件库等均为 XELTEK 版权作品（© 2005–2015 Xeltek）。请通过官方渠道自行获取。
+算法文件、器件库等均为 XELTEK 版权作品（© 2005–2015 Xeltek）。请通过第 8 节的官方渠道自行获取。
 
 本仓库只包含：**自己写的转译层代码**、**自己逆向并整理的接口说明**、以及**实测记录**。
-目的只有一个：让你手上这台已经停止获得驱动支持的老设备，能在新系统上继续发挥余热。
+目的只有一个：让你手上这台已经停止获得驱动支持的老设备，能在新系统上继续发挥余热（互操作性）。
 
 如果你是该硬件的厂商并认为本仓库有不妥之处，请开 issue，我会配合调整。
 
 ---
 
-## 9. License
+## 10. License
 
 本仓库**自有代码与文档**采用 MIT License，见 [`LICENSE`](LICENSE)。
 第三方组件（Frida、pyusb、libusb、Zadig）遵循各自许可协议。
 
 ---
 
-## 10. 已知限制
+## 11. 已知限制
 
 - 只针对 `6022:5000` 验证过；其它型号需自行适配端点映射与协议。
 - Windows 大版本功能更新后，WinUSB 绑定**可能被系统重新匹配**，届时需重跑一次 Zadig。
