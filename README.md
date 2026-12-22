@@ -153,6 +153,7 @@ tools/start-SP5000-silent.vbs   无窗口启动脚本
 docs/PROTOCOL.md        设备协议速查（命令帧、回复、端点映射）
 docs/TROUBLESHOOTING.md 踩坑与恢复清单
 docs/EVIDENCE.md        实测数据与验证记录
+docs/GET-THE-SOFTWARE.md 官方软件获取（四条路线、注册流程、索取邮件、合法边界）
 NOTICE.md               版权与免责声明
 ```
 
@@ -172,6 +173,9 @@ NOTICE.md               版权与免责声明
 | SuperPro 5000 器件支持列表 | http://www.xeltek.com/Files/device_lists/sp5000.pdf |
 | 新版 Download Center（需注册账号） | https://www.xeltek.com/superpro-software-download-center-en-en/ |
 | 软件目录索引（用于比对文件名/日期） | http://www.xeltek.com/software/ |
+
+> **详细步骤**（注册账号流程、中英索取邮件模板、拿到包后的 4 项校验、合法再分发边界）
+> 见 [`docs/GET-THE-SOFTWARE.md`](docs/GET-THE-SOFTWARE.md)。
 
 > 上述链接于 2026-12-22 实测均返回 HTTP 200（`nsp5kw.zip` 为 `application/zip`，
 > `sp5000manual.pdf` 为 `application/pdf`）。厂商会调整目录结构，失效时请回到第一行的 Legacy 页面，
