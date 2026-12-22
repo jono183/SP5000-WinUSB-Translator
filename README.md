@@ -1,28 +1,31 @@
-# SP5000 WinUSB Translator
+# 西尔特 XELTEK SUPERPRO/5000（SP5000）在 Windows 11 / 10 上重新可用 —— WinUSB 免驱方案
 
-**让 2014 年的 XELTEK SUPERPRO/5000 在 Windows 11 24H2 上重新能用 —— 不需要那张早已过期的内核驱动。**
+**替代 2013 年过期签名驱动 `Xeusb5.sys` · USB `6022:5000` · Win10 / Win11 64 位 · 已实测整片烧写 + 校验通过**
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Platform](https://img.shields.io/badge/Windows-10%20%7C%2011-0078D6.svg)]()
-[![Device](https://img.shields.io/badge/USB-6022%3A5000-orange.svg)]()
+[![Device](https://img.shields.io/badge/SUPERPRO%2F5000-6022%3A5000-orange.svg)]()
 [![Python](https://img.shields.io/badge/python-3.9%2B-3776AB.svg)]()
 [![Status](https://img.shields.io/badge/%E5%AE%9E%E6%B5%8B-%E6%95%B4%E7%89%87%E7%83%A7%E5%86%99%20%2B%20%E6%A0%A1%E9%AA%8C%E9%80%9A%E8%BF%87-success.svg)]()
 
-> 纯用户态 USB API 转译层：**WinUSB + Frida 注入**，把老软件的 SetupAPI/CreateFile/ReadFile/WriteFile
+> **别名 / 可搜关键词**：西尔特编程器、西尔特烧录器、XELTEK SUPERPRO 5000、SUPERPRO/5000、SP5000、万用编程器、通用编程器、
+> Win11 装不上驱动、此驱动程序已被阻止、Xeusb5.sys 蓝屏 0x7E、驱动签名过期、WinUSB、Zadig、Frida、USB 协议逆向。
+
+> 纯用户态 USB API 转译层：**WinUSB + Frida 注入**，把老软件的 SetupAPI / CreateFile / ReadFile / WriteFile
 > 翻译成 libusb 调用。已在真机上完成 1 Gbit NAND 的整片烧写 + 校验（**2'02"68**，492.6 MB，0 次超时）。
 
 ---
 
 ## 🚀 三步上手（绝大多数人只需要这一段）
 
-**前提**：你手上有一台 SUPERPRO/5000（USB `6022:5000`），并且已经（或将安装）XELTEK 官方软件。
+**前提**：你手上有一台 SUPERPRO/5000（USB `6022:5000`），并且已经（或将安装）西尔特官方软件。
 官方安装包不在本仓库，下载渠道见 **[第 8 节](#8-官方软件从哪里下载官方渠道)**。
 
 | 步骤 | 你要做的 | 怎么做 |
 |---|---|---|
 | **1** | 下载本仓库 | [⬇ 点这里下载 ZIP](https://github.com/jono183/SP5000-WinUSB-Translator/archive/refs/heads/main.zip)（或 `git clone`） |
 | **2** | 装官方软件 + 换驱动 | 装 SP5000（默认 `C:\SP5000`）；用 [Zadig](https://zadig.akeo.ie/) 把 `6022:5000` 绑成 **WinUSB** |
-| **3** | 双击一键安装 | 解压后双击 `tools\install.cmd` —— 它会自动找 Python、装依赖、把转译层铺进 `C:\SP5000\tools\shim`、建桌面快捷方式并启动 |
+| **3** | 双击一键安装 | 解压后双击 `tools\install.cmd` —— 自动找 Python、装依赖、把转译层铺进 `C:\SP5000\tools\shim`、建桌面快捷方式并启动 |
 
 装完桌面会多一个 **`SUPERPRO 5000 (WinUSB)`** 图标：以后就双击它。
 
@@ -46,7 +49,7 @@
 
 ## 1. 它解决什么问题
 
-SUPERPRO/5000 的软件 `SP5000.EXE` 是 2014 年的 32 位程序，依赖自家内核驱动 `Xeusb5.sys`
+西尔特 SUPERPRO/5000 的软件 `SP5000.EXE` 是 2014 年的 32 位程序，依赖自家内核驱动 `Xeusb5.sys`
 （2012-12-17 签名，2014 年就已过期）。在 Windows 11 24H2 上：
 
 - 驱动加载不上（签名策略 / WDAC 拦截），设备管理器直接报「此驱动程序已被阻止」；
@@ -74,10 +77,14 @@ WinUSB 驱动 (Zadig 安装) → 编程器硬件
 
 ## 2. 适用范围
 
-**可用**：Windows 10 / 11（含 24H2 26100）x64，XELTEK SUPERPRO/5000 系列（`6022:5000`）。
+| 项 | 结论 |
+|---|---|
+| 编程器型号 | 西尔特 XELTEK **SuperPro 5000 / 5000E**（USB `VID_6022 / PID_5000`）| 
+| Windows 版本 | Windows 10 x64、**Windows 11 24H2（build 26100）已验证** |
+| 已验证场景 | 1 Gbit NAND（`MT29F1G08ABAE` @TSOP48，适配器 `CX1004-3`）整片烧写 + 校验 |
+| 不保证 | 其它型号编程器（VID/PID、端点布局、协议都可能不同），换型号需重新抓包 |
 
-**不保证**：其它型号编程器（VID/PID、端点布局、协议都可能不同）。协议与端点映射是针对
-`6022:5000` 逆向得到的，换型号需重新抓包。
+协议层与端点映射是针对 `6022:5000` 逆向得到的，详见 [`docs/PROTOCOL.md`](docs/PROTOCOL.md)。
 
 ---
 
@@ -105,14 +112,16 @@ pip install frida pyusb libusb-package
 
 解压仓库后双击 **`tools\install.cmd`**。它会依次：
 
-1. 找一个可用的 Python（PATH、`%LOCALAPPDATA%\Programs\Python\*`、`C:\Python3*`）；
-2. 检查并安装 `frida / pyusb / libusb-package`；
+1. 找一个可用的 Python（PATH、`py` 启动器、注册表、`Programs\Python` 递归扫描，都失败会请你粘贴路径）；
+2. 检查并安装 `frida / pyusb / libusb-package`（默认源失败自动换清华镜像）；
 3. 把 `shim.js`、`run_sp5000.py` 和两个启动器拷到 `C:\SP5000\tools\shim`；
 4. 校验 `C:\SP5000\bin\SP5000.EXE` 是否存在，并打印其版本；
 5. 在桌面建 `SUPERPRO 5000 (WinUSB)` 快捷方式（图标沿用原 exe）；
 6. 直接启动一次。
 
 可用参数：`-Root D:\SP5000`（非默认安装目录）、`-NoShortcut`、`-NoLaunch`。
+
+> 没装 Python 也不会白跑：**文件会先铺好**，装完 Python 再双击一次 `install.cmd` 即可。
 
 ### 4.2 手动铺文件（脚本不适用时）
 
@@ -191,7 +200,7 @@ NOTICE.md                  版权与免责声明
 
 ## 8. 官方软件从哪里下载（官方渠道）
 
-本仓库**不托管、不镜像、不转存**任何 XELTEK 二进制。下列地址全部指向 **XELTEK 自己的服务器**。
+本仓库**不托管、不镜像、不转存**任何西尔特（XELTEK）二进制。下列地址全部指向 **XELTEK 自己的服务器**。
 
 | 用途 | 链接 |
 |---|---|
@@ -218,7 +227,7 @@ NOTICE.md                  版权与免责声明
 
 ## 9. 版权与再分发边界
 
-本仓库**不包含**也不分发 XELTEK 的任何二进制：`SP5000.EXE`、`Xeusb5.sys`、驱动 INF、算法文件、
+本仓库**不包含**也不分发西尔特（XELTEK）的任何二进制：`SP5000.EXE`、`Xeusb5.sys`、驱动 INF、算法文件、
 器件库等均为 XELTEK 版权作品（© 2005–2015 Xeltek）。
 
 本仓库只包含：**自己写的转译层代码**、**自己逆向并整理的接口说明**、**实测记录**。
@@ -246,4 +255,4 @@ NOTICE.md                  版权与免责声明
 
 ## ⭐ 如果有用
 
-给个 Star，让更多手里“砋饺子”的人能搜到它。遇到新机型适配成功，欢迎开 issue 报上型号与结论。
+给个 Star，让更多手里“砋饺子”的西尔特用户能搜到它。其它型号适配成功，欢迎开 issue 报型号与结论。
