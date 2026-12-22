@@ -2,6 +2,23 @@
 
 **替代 2013 年过期签名驱动 `Xeusb5.sys` · USB `6022:5000` · Win10 / Win11 64 位 · 已实测整片烧写 + 校验通过**
 
+## ⚠️ 开装之前：你需要自备这些东西（含下载地址）
+
+> 本仓库**不含任何西尔特软件、驱动或算法库**（版权原因，放进来就是侵权下架）。它只提供**转译层代码 + 一键安装器 + 文档**。
+> 下面这些必须你自己准备，缺一件都跑不起来。
+
+| # | 你需要 | 下载 / 获取地址 | 备注 |
+|---|---|---|---|
+| 1 | 一台 **SUPERPRO/5000 或 5000E** 编程器（USB `6022:5000`） | [西尔特官网](https://www.xeltek.com/)（已停产，多在二手市场） | 别的型号协议不同，本仓库不支持 |
+| 2 | 西尔特 **官方 SP5000 软件**（`SP5000.EXE`，2014 版 V1.0） | [⬇ 直链 `nsp5kw.zip`](http://www.xeltek.com/software/sp5000/sp5Ksw/nsp5kw.zip)（约 4 MB）<br>[Legacy 下载中心](https://www.xeltek.com/superpro-software-download-center-en-en/legacy-programer-download-centerm/)（按型号查）<br>[新版下载中心](https://www.xeltek.com/superpro-software-download-center-en-en/)（需注册并绑定已授权设备） | 装到默认 `C:\SP5000`；装完 `bin\SP5000.EXE` 版本应为 `V1.0`、日期 `08/12/2014` |
+| 3 | **Python 3.9+**（建议 3.13） | [⬇ python.org Windows 下载页](https://www.python.org/downloads/windows/) | 安装时务必勾选 **Add python.exe to PATH** |
+| 4 | **Zadig**（换 WinUSB 驱动用，绿色免安装） | [⬇ 直链 `zadig-2.9.exe`](https://github.com/pbatard/libwdi/releases/download/v1.5.1/zadig-2.9.exe)（5.3 MB）<br>[官方主页](http://zadig.akeo.ie/) | 把 `6022:5000` 绑成 WinUSB，见 4.3 节 |
+
+> 上述地址于 **2026-12-22 实测可访问**（`nsp5kw.zip` 与 `zadig-2.9.exe` 均返回 HTTP 200）。
+> 前 3 项缺一不可，第 4 项是换驱动用的工具。
+
+备齐后直接看下面的 **🚀 三步上手**。
+
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Platform](https://img.shields.io/badge/Windows-10%20%7C%2011-0078D6.svg)]()
 [![Device](https://img.shields.io/badge/SUPERPRO%2F5000-6022%3A5000-orange.svg)]()
@@ -24,7 +41,7 @@
 | 步骤 | 你要做的 | 怎么做 |
 |---|---|---|
 | **1** | 下载本仓库 | [⬇ 点这里下载 ZIP](https://github.com/jono183/SP5000-WinUSB-Translator/archive/refs/heads/main.zip)（或 `git clone`） |
-| **2** | 装官方软件 + 换驱动 | 装 SP5000（默认 `C:\SP5000`）；用 [Zadig](https://zadig.akeo.ie/) 把 `6022:5000` 绑成 **WinUSB** |
+| **2** | 装官方软件 + 换驱动 | 装 SP5000（默认 `C:\SP5000`）；用 [Zadig](http://zadig.akeo.ie/) 把 `6022:5000` 绑成 **WinUSB** |
 | **3** | 双击一键安装 | 解压后双击 `tools\install.cmd` —— 自动找 Python、装依赖、把转译层铺进 `C:\SP5000\tools\shim`、建桌面快捷方式并启动 |
 
 装完桌面会多一个 **`SUPERPRO 5000 (WinUSB)`** 图标：以后就双击它。
@@ -95,7 +112,7 @@ WinUSB 驱动 (Zadig 安装) → 编程器硬件
 | 操作系统 | Windows 10 / 11 x64 |
 | Python | 3.9+（建议 3.13），需能 `pip install` |
 | 依赖 | `frida`、`pyusb`、`libusb-package`（`install.cmd` 会自动装） |
-| 驱动工具 | [Zadig](https://zadig.akeo.ie/)（把设备绑成 WinUSB） |
+| 驱动工具 | [Zadig](http://zadig.akeo.ie/)（把设备绑成 WinUSB） |
 | 厂商软件 | **需自行准备** —— 下载渠道见第 8 节（本仓库不包含） |
 
 手动安装依赖（不用一键脚本时）：
